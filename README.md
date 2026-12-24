@@ -49,6 +49,10 @@ Markdown task lists support plain text, links, images and formatted control name
 
 Progress is saved in browser localStorage, independently for each checklist URL. Adding or rearranging tasks preserves existing progress; renaming a checklist path or changing task text may reset the affected progress. Reset only clears the current checklist. No server, user account, tracking or synchronization is required.
 
+## Appearance
+
+The site uses a custom, dark-first theme. Select **Dark**, **Light**, or **System** in the top bar. The selection is saved in your browser independently of checklist progress.
+
 ## Publish on GitHub Pages
 
 1. Create a GitHub repository named `my-checklists`.
@@ -74,6 +78,7 @@ Open http://localhost:4000. To check a production build, run `bundle exec jekyll
 
 ```bash
 node tests/test_logic.js
+node tests/test_theme.js
 ```
 
 The included aircraft procedures are for DCS simulation only; they are not full real-world aircraft checklists.

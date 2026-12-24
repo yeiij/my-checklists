@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111916">
+  <meta name="theme-color" content="#10151c">
   <title>{{ page.title | escape }} · {{ site.title | escape }}</title>
+  <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
   <script defer src="{{ '/assets/js/checklist.js' | relative_url }}"></script>
 </head>
@@ -28,7 +29,14 @@
           {% endif %}
           {{ page.title | escape }}
         </span>
-        {% if page.layout == "checklist" %}<button id="print" class="secondary" type="button">Print</button>{% endif %}
+        <div class="topbar-actions">
+          <select id="theme-select" class="theme-select" aria-label="Color theme" hidden>
+            <option value="dark">Dark</option>
+            <option value="light">Light</option>
+            <option value="system">System</option>
+          </select>
+          {% if page.layout == "checklist" %}<button id="print" class="secondary" type="button">Print</button>{% endif %}
+        </div>
       </header>
       <div class="content">
         {{ content }}
