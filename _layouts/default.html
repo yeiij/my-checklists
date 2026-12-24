@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111916">
+  <title>{{ page.title | escape }} · {{ site.title | escape }}</title>
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  <script defer src="{{ '/assets/js/checklist.js' | relative_url }}"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside id="sidebar" class="sidebar" aria-label="Navigation">
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <span class="brand-mark" aria-hidden="true">✓</span>
+        <span>My Checklists</span>
+      </a>
+      {% include navigation.html %}
+    </aside>
+    <main>
+      <header class="topbar">
+        <button id="menu-toggle" class="secondary mobile-toggle" aria-expanded="false" aria-controls="sidebar" type="button">☰ Menu</button>
+        <span class="breadcrumb">
+          {% if page.layout == "checklist" %}
+            {% assign path_parts = page.path | split: "/" %}
+            {% assign folder_count = path_parts.size | minus: 2 %}
+            {% if folder_count > 0 %}{{ path_parts | slice: 1, folder_count | join: " / " | escape }} / {% endif %}
+          {% endif %}
+          {{ page.title | escape }}
+        </span>
+        {% if page.layout == "checklist" %}<button id="print" class="secondary" type="button">Print</button>{% endif %}
+      </header>
+      <div class="content">
+        {{ content }}
+      </div>
+    </main>
+  </div>
+</body>
+</html>

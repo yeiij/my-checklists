@@ -1,0 +1,13 @@
+title: My Checklists
+description: A personal collection of checklists
+lang: en
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - tests/
+  - vendor/

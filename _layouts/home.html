@@ -1,0 +1,21 @@
+---
+layout: default
+---
+<header class="heading">
+  <h1>My Checklists</h1>
+  <p class="description">Browse folders and open a checklist.</p>
+</header>
+{{ content }}
+{% assign checklist_pages = site.pages | where: "layout", "checklist" | sort: "path" %}
+<div class="checklist-tree home-tree" data-tree="home">
+  {% for procedure in checklist_pages %}
+  <a class="procedure-card"
+     href="{{ procedure.url | relative_url }}"
+     data-path="{{ procedure.path | escape }}"
+     data-title="{{ procedure.title | escape }}"
+     data-description="{{ procedure.description | escape }}"
+     data-order="{{ procedure.order | default: 9999 | escape }}">
+    <span><strong>{{ procedure.title | escape }}</strong>{% if procedure.description %}<small>{{ procedure.description | escape }}</small>{% endif %}</span><span aria-hidden="true">→</span>
+  </a>
+  {% endfor %}
+</div>

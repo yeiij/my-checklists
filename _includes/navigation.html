@@ -1,0 +1,12 @@
+{% assign checklist_pages = site.pages | where: "layout", "checklist" | sort: "path" %}
+<nav class="checklist-tree" data-tree="sidebar" aria-label="Checklist folders">
+  {% for procedure in checklist_pages %}
+    <a class="nav-item{% if page.url == procedure.url %} selected{% endif %}"
+       href="{{ procedure.url | relative_url }}"
+       data-path="{{ procedure.path | escape }}"
+       data-title="{{ procedure.title | escape }}"
+       data-description="{{ procedure.description | escape }}"
+       data-order="{{ procedure.order | default: 9999 | escape }}"
+       {% if page.url == procedure.url %}aria-current="page"{% endif %}>{{ procedure.title | escape }}</a>
+  {% endfor %}
+</nav>

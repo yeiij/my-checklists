@@ -1,0 +1,35 @@
+---
+layout: default
+---
+<article class="checklist">
+  <header class="heading">
+    {% if page.subtitle %}<p class="subtitle">{{ page.subtitle | escape }}</p>{% endif %}
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.description %}<p class="description">{{ page.description | escape }}</p>{% endif %}
+  </header>
+  <section class="progress-panel" aria-label="Progress" id="progress-panel" hidden>
+    <div class="progress-top">
+      <div><span class="progress-label">Progress</span><strong id="percent">0%</strong></div>
+      <span class="count" id="progress-count"></span>
+      <button id="reset" class="secondary" type="button">Reset</button>
+    </div>
+    <progress id="progress" value="0" max="1"></progress>
+    <p id="next-step" aria-live="polite"></p>
+  </section>
+  <div class="procedure" id="procedure" data-checklist="{{ page.url | relative_url }}">
+    {{ content }}
+  </div>
+  <footer class="footer">
+    {% if page.scope %}<p>{{ page.scope | escape }}</p>{% endif %}
+    {% if page.reference %}<a href="{{ page.reference | escape }}" target="_blank" rel="noopener noreferrer">Procedure reference ↗</a>{% endif %}
+  </footer>
+  <noscript><p>Enable JavaScript to check off tasks and save progress.</p></noscript>
+</article>
+<dialog id="reset-dialog">
+  <h2>Reset checklist</h2>
+  <p>All tasks in this checklist will be unchecked. Progress in other checklists will remain unchanged.</p>
+  <div class="dialog-actions">
+    <button id="cancel-reset" class="secondary" type="button">Cancel</button>
+    <button id="confirm-reset" class="primary" type="button">Reset</button>
+  </div>
+</dialog>
