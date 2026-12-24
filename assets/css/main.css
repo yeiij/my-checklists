@@ -115,6 +115,13 @@ progress::-moz-progress-bar { background: var(--action); border-radius: 20px; }
 .procedure li.task-list-item.checked { background: var(--checked-bg); color: var(--muted); }
 .procedure li.task-list-item.checked strong:first-of-type, .procedure li.task-list-item.checked code { color: var(--muted); text-decoration: line-through; }
 .procedure li.task-list-item.checked code { background: transparent; }
+.procedure blockquote { margin: 14px 0; border: 1px solid var(--border); border-left: 3px solid var(--accent); background: var(--sidebar); color: var(--muted); border-radius: 7px; padding: 11px 15px; font-size: 13px; line-height: 1.65; }
+.procedure blockquote > p { margin: 0 0 6px; }
+.procedure blockquote > p:last-child { margin-bottom: 0; }
+.procedure blockquote > p strong { color: var(--accent); font-weight: 650; }
+.procedure blockquote ul { margin: 0; padding-left: 20px; }
+.procedure blockquote li { padding: 1px 0; }
+.procedure blockquote li strong { color: var(--text); font-weight: 600; }
 .procedure img { max-width: 100%; height: auto; border-radius: 8px; }
 .procedure-card { display: flex; justify-content: space-between; gap: 18px; align-items: center; padding: 15px 17px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; text-decoration: none; color: var(--text); }
 .procedure-card:hover { border-color: var(--border-strong); background: var(--surface-hover); }

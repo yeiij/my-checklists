@@ -17,8 +17,11 @@ reference: https://assets.chucksguides.com/pdf/DCS%20A-10C%20Warthog%20Guide.pdf
   **Wait:** until RPM stabilizes.
 - [ ] **APU GEN** → `PWR`  
   Check that electrical power is available.
-- [ ] **MAIN BOOST PUMPS L/R** → `ON`
-- [ ] **WING BOOST PUMPS L/R** → `ON`
+
+> **Verify defaults** — normally preset in DCS. Adjust only if different.
+>
+> - **MAIN BOOST PUMPS L/R** → `ON`
+> - **WING BOOST PUMPS L/R** → `ON`
 
 ## Start alignment
 
@@ -29,10 +32,12 @@ reference: https://assets.chucksguides.com/pdf/DCS%20A-10C%20Warthog%20Guide.pdf
 
 ## Engine start
 
-- [ ] **ENG OPER L/R** → `NORM`
-- [ ] **ENG FUEL FLOW L/R** → `NORM`
-- [ ] **AC GEN L/R** → `PWR`  
-  Confirm that both switches are already in this position.
+> **Verify defaults** — normally preset in DCS. Adjust only if different.
+>
+> - **ENG OPER L/R** → `NORM`
+> - **ENG FUEL FLOW L/R** → `NORM`
+> - **AC GEN L/R** → `PWR`
+
 - [ ] **LEFT THROTTLE** → `IDLE`  
   Engine Start Left · Right Alt + Home.
 - [ ] **Left engine core RPM** → `≈ 56 %`  
